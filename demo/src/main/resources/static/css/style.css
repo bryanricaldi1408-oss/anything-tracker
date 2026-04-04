@@ -1,0 +1,283 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Dark Mode Base - Background Hitam */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #000000;
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+/* Typography - Modern Clean */
+p:first-of-type {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    text-align: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+p:nth-of-type(2) {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 50px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#month-name {
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+/* Container - Dark Card dengan Border Subtle */
+#calendar {
+    background: #0a0a0a;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 20px 50px rgba(0, 0, 0, 0.8);
+    max-width: 800px;
+    width: 100%;
+    border: 1px solid #222;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+}
+
+/* Header - Dark Grey */
+thead th {
+    background: #141414;
+    color: #fff;
+    font-weight: 500;
+    padding: 18px 8px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-bottom: 2px solid #222;
+    border-right: 1px solid #1a1a1a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+thead th:last-child {
+    border-right: none;
+}
+
+/* Table Cells - Dark */
+td {
+    border: 1px solid #1a1a1a;
+    padding: 0;
+    text-align: center;
+    height: 85px;
+    position: relative;
+    background: #0a0a0a;
+    transition: all 0.2s ease;
+}
+
+td:hover {
+    background-color: #141414;
+    border-color: #333;
+}
+
+/* Button Day - Dark Mode */
+.day-btn {
+    width: 100%;
+    height: 100%;
+    min-height: 85px;
+    border: none;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.3px;
+}
+
+/* Hover - Light Grey */
+.day-btn:hover {
+    background-color: #1a1a1a;
+    color: #fff;
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 
+        0 0 0 1px #333,
+        0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Active/Click - Glow Putih di Dark Background */
+.day-btn:active {
+    transform: scale(0.97);
+    background-color: #fff;
+    color: #000;
+    font-weight: 600;
+}
+
+.day-btn:focus {
+    outline: none;
+    background-color: #fff;
+    color: #000;
+    font-weight: 600;
+    animation: darkGlow 2s ease-in-out infinite alternate;
+    box-shadow: 
+        0 0 0 2px #fff,
+        0 0 40px rgba(255, 255, 255, 0.2);
+    z-index: 10;
+}
+
+/* Glow Effect - Putih di Background Hitam */
+@keyframes darkGlow {
+    from {
+        box-shadow: 
+            0 0 0 2px #fff,
+            0 0 20px rgba(255, 255, 255, 0.4),
+            0 0 40px rgba(255, 255, 255, 0.2);
+    }
+    to {
+        box-shadow: 
+            0 0 0 2px #fff,
+            0 0 30px rgba(255, 255, 255, 0.6),
+            0 0 60px rgba(255, 255, 255, 0.3),
+            0 0 90px rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Weekend - Sama seperti hari biasa (tidak dibedakan) */
+tr td:nth-child(6),
+tr td:nth-child(7) {
+    background: #0a0a0a;
+}
+
+tr td:nth-child(6):hover,
+tr td:nth-child(7):hover {
+    background-color: #141414;
+}
+
+tr td:nth-child(6) .day-btn,
+tr td:nth-child(7) .day-btn {
+    color: #e0e0e0;
+    background: transparent;
+}
+
+tr td:nth-child(6) .day-btn:hover,
+tr td:nth-child(7) .day-btn:hover {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+/* Empty Cells */
+td:empty {
+    background: #050505;
+    border: 1px solid #111;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 30px 15px;
+        background: #000;
+    }
+    
+    p:first-of-type {
+        font-size: 1.6rem;
+    }
+    
+    p:nth-of-type(2) {
+        font-size: 0.75rem;
+        margin-bottom: 30px;
+    }
+    
+    #calendar {
+        padding: 20px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+        border: 1px solid #1a1a1a;
+    }
+    
+    thead th {
+        font-size: 0.6rem;
+        padding: 14px 2px;
+        letter-spacing: 1px;
+    }
+    
+    td {
+        height: 65px;
+    }
+    
+    .day-btn {
+        min-height: 65px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    thead th {
+        font-size: 0.55rem;
+        padding: 12px 1px;
+        letter-spacing: 0.5px;
+    }
+    
+    td {
+        height: 55px;
+    }
+    
+    .day-btn {
+        min-height: 55px;
+        font-size: 0.85rem;
+    }
+    
+    #calendar {
+        padding: 15px;
+    }
+}
+
+/* Selection */
+::selection {
+    background: #fff;
+    color: #000;
+}
+
+/* Scrollbar Dark Mode */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
